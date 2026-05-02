@@ -85,8 +85,10 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, async () => {
-  await loadProfile(DATA_DIR); // 부팅 시 템플릿 자동 생성. 매 요청 주입은 Task 3 에서 wiring.
+app.listen(PORT, () => {
+  loadProfile(DATA_DIR).catch((err) =>
+    console.error('[boot] 프로필 템플릿 생성 실패:', err)
+  );
   console.log(`세종 자문 서버 가동: http://localhost:${PORT}`);
   console.log(`모델: ${MODEL}`);
   console.log(`프로필 파일: ${PROFILE_FILE}`);
