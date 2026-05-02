@@ -4,8 +4,8 @@ import dotenv from 'dotenv';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SEJONG_SYSTEM_PROMPT } from './persona.js';
 import { loadProfile } from './profile.js';
+import { buildMessages } from './messages.js';
 
 dotenv.config();
 
@@ -13,7 +13,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'conversations.json');
 const PROFILE_FILE = path.join(DATA_DIR, 'profile.md');
-const HISTORY_TURN_LIMIT = 20;
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL = process.env.OPENAI_MODEL || 'gpt-5-mini';
 
@@ -64,17 +63,12 @@ app.post('/api/chat', async (req, res) => {
   }
 
   try {
-    const store = await loadAll();
+    const [store, profile] = await Promise.all([loadAll(), loadProfile(DATA_DIR)]);
     const history = store[sessionId] || [];
-    const recent = history.slice(-HISTORY_TURN_LIMIT * 2);
 
     const completion = await openai.chat.completions.create({
       model: MODEL,
-      messages: [
-        { role: 'system', content: SEJONG_SYSTEM_PROMPT },
-        ...recent.map(({ role, content }) => ({ role, content })),
-        { role: 'user', content: message },
-      ],
+      messages: buildMessages({ profile, history, message }),
     });
 
     const reply = completion.choices?.[0]?.message?.content?.trim() || '';
