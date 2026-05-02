@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>세종대왕과의 대화</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>세종대왕과의 대화</h1>
+    <button id="clearBtn" type="button" class="ghost">대화 초기화</button>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite"></main>
+
+  <form id="composer" class="composer">
+    <textarea
+      id="input"
+      rows="1"
+      placeholder="전하께 여쭙고자 하는 바를 적으시오... (Enter 전송 / Shift+Enter 줄바꿈)"
+      autocomplete="off"
+    ></textarea>
+    <button id="sendBtn" type="submit">올리기</button>
+  </form>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "chatbot-edo",
+  "version": "1.0.0",
+  "description": "세종대왕 페르소나 로컬 챗봇",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.35.0"
+  }
+}
