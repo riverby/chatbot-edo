@@ -81,7 +81,7 @@ app.post('/api/chat', async (req, res) => {
     res.json({ reply });
   } catch (err) {
     console.error('[chat error]', err);
-    res.status(500).json({ error: err?.message || 'OpenAI 호출 중 오류가 발생하였소.' });
+    res.status(500).json({ error: err?.message || '서버 오류가 발생하였소.' });
   }
 });
 
