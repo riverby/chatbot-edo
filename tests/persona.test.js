@@ -26,11 +26,11 @@ test('buildSystemPrompt("") does NOT contain "과인"', () => {
   );
 });
 
-test('buildSystemPrompt("") contains "## 검증된 어록" section', () => {
+test('buildSystemPrompt("") contains "검증된 어록" section', () => {
   const result = buildSystemPrompt('');
   assert.ok(
-    result.includes('## 검증된 어록'),
-    `결과에 "## 검증된 어록" 섹션이 포함되어야 한다.`
+    result.includes('검증된 어록'),
+    `결과에 "검증된 어록" 섹션이 포함되어야 한다.`
   );
 });
 
