@@ -17,7 +17,7 @@
 - **사이클**: 모든 코드 변경 Task(1·2·3)는 RED → GREEN → COMMIT. 즉 (a) 실패하는 테스트 먼저 작성·실행해 실패 확인 → (b) 최소 구현으로 통과 → (c) 커밋.
 - **Task 4 (CLAUDE.md)**: "고정 스펙"에서 "테스트 프레임워크 의도적 비포함"을 제거하고 node:test 채택을 명시.
 - **Task 5 (수동 시나리오)**: 그대로. 자동 단위 테스트가 못 잡는 페르소나 응답 품질을 사람이 본다.
-- **테스트 명령**: `node --test tests/` (모든 테스트 파일 실행). package.json 에 `"test": "node --test tests/"` 스크립트 추가는 Task 0 에서.
+- **테스트 명령**: `npm test`. package.json 의 `"test"` 스크립트는 명시적 파일 리스트(`node --test tests/smoke.test.js tests/profile.test.js tests/persona.test.js tests/server-message-build.test.js`)를 사용한다 — Windows cmd.exe 가 글로브를 확장하지 않고 Node 24 의 `node --test <directory>` 가 작동하지 않기 때문(2026-05-02 검증). 새 테스트 파일 추가 시 이 리스트를 같이 갱신할 것.
 
 ### Task 별 작성해야 할 테스트 파일 (spec)
 
