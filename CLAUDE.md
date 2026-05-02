@@ -37,7 +37,7 @@ npm run dev            # node --watch 로 파일 변경 시 자동 재시작
 
 기본 포트는 `3000`. 환경변수로 덮어쓰기 가능: `PORT`, `OPENAI_MODEL`, `OPENAI_API_KEY`.
 
-테스트 코드·린터·빌드 단계는 없다. 변경 후 동작 확인은 `npm start` → 브라우저에서 직접 검증한다.
+린터·빌드 단계는 없다. 단위 테스트는 `npm test` (node:test 내장 러너). 변경 후 페르소나 응답 품질은 `npm start` → 브라우저에서 직접 검증한다.
 
 ## 아키텍처
 
@@ -59,7 +59,7 @@ Express(server.js)
 ### 핵심 모듈 책임
 
 - **`server.js`** — Express 부트스트랩, 4개 엔드포인트(`GET /`, `POST /api/chat`, `GET /api/history/:sessionId`, `POST /api/history/:sessionId/clear`), JSON 영속화 헬퍼.
-- **`persona.js`** — 8개 콘텐츠 상수(IDENTITY, RESPONSE_FORMAT, FACT_TONE_RULES, PERSONALITY_TRAITS, SPEECH_STYLE, VERIFIED_ANECDOTES, VERIFIED_QUOTES, PITFALLS, PROHIBITIONS) + `buildSystemPrompt(profileBlock)` 함수 export. 콘텐츠는 1차 출처 검증분이며 임의 추가·요약·창작 금지 — 출처 없이 새 일화/어록을 추가하지 말 것.
+- **`persona.js`** — 9개 콘텐츠 상수(IDENTITY, RESPONSE_FORMAT, FACT_TONE_RULES, PERSONALITY_TRAITS, SPEECH_STYLE, VERIFIED_ANECDOTES, VERIFIED_QUOTES, PITFALLS, PROHIBITIONS) + `buildSystemPrompt(profileBlock)` 함수 export. 콘텐츠는 1차 출처 검증분이며 임의 추가·요약·창작 금지 — 출처 없이 새 일화/어록을 추가하지 말 것.
 - **`data/profile.md`** — 사용자가 OS 에서 직접 편집하는 자기 배경. 첫 부팅 시 `loadProfile()` 이 템플릿을 자동 생성. UI 없음 (의도적).
 - **`public/app.js`** — sessionId 를 `localStorage["sejong-session-id"]` 에 보관(없으면 `crypto.randomUUID()` 발급), 진입 시 history 복원, Enter 전송/Shift+Enter 줄바꿈.
 
