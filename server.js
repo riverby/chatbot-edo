@@ -12,6 +12,7 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'conversations.json');
+const PROFILE_FILE = path.join(DATA_DIR, 'profile.md');
 const HISTORY_TURN_LIMIT = 20;
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL = process.env.OPENAI_MODEL || 'gpt-5-mini';
@@ -91,8 +92,8 @@ app.post('/api/chat', async (req, res) => {
 });
 
 app.listen(PORT, async () => {
-  await loadProfile(DATA_DIR);
+  await loadProfile(DATA_DIR); // 부팅 시 템플릿 자동 생성. 매 요청 주입은 Task 3 에서 wiring.
   console.log(`세종 자문 서버 가동: http://localhost:${PORT}`);
   console.log(`모델: ${MODEL}`);
-  console.log(`프로필 파일: ${DATA_DIR}\\profile.md`);
+  console.log(`프로필 파일: ${PROFILE_FILE}`);
 });
