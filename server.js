@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEJONG_SYSTEM_PROMPT } from './persona.js';
+import { loadProfile } from './profile.js';
 
 dotenv.config();
 
@@ -89,7 +90,9 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`세종대왕 챗봇 서버 가동: http://localhost:${PORT}`);
+app.listen(PORT, async () => {
+  await loadProfile(DATA_DIR);
+  console.log(`세종 자문 서버 가동: http://localhost:${PORT}`);
   console.log(`모델: ${MODEL}`);
+  console.log(`프로필 파일: ${DATA_DIR}\\profile.md`);
 });

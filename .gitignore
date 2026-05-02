@@ -1,5 +1,6 @@
 node_modules/
 .env
 data/conversations.json
+data/profile.md
 *.log
 .DS_Store
