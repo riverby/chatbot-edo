@@ -97,6 +97,6 @@ export function buildSystemPrompt(profileBlock = '') {
     VERIFIED_QUOTES,
     PITFALLS,
     PROHIBITIONS,
-    `## 그대(사용자)에 관하여\n${profile}`,
+    `## 그대(사용자)에 관하여\n\n${profile}`,
   ].join('\n\n');
 }
