@@ -8,8 +8,10 @@ data/profile.md
 # 사용자 로컬 시크릿 파일 (절대 커밋 금지)
 챗봇api키.txt
 
-# Claude Code 로컬 환경 (사용자별·기계별)
+# Claude Code 로컬 환경 (사용자별·기계별, 워크트리 충돌 방지)
 .claude/settings.local.json
+.claude/settings.json
+.claude/context/
 .claude/agent-memory/
 
 # Playwright MCP 임시 스냅샷
