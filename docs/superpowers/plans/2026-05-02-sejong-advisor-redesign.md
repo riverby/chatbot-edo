@@ -187,9 +187,13 @@ git commit -m "chore: add node:test runner and smoke test"
 ## Task 1: data/profile.md 자동 생성 + loadProfile() 헬퍼
 
 **Files:**
-- Create: `C:\Users\river\chatbot-edo\data\profile.md` (server.js 가 자동 생성)
-- Modify: `C:\Users\river\chatbot-edo\server.js` (loadProfile 헬퍼 추가, 부팅 시 호출)
+- Create: `C:\Users\river\chatbot-edo\profile.js` (PROFILE_FILE, PROFILE_TEMPLATE, loadProfile 모듈)
+- Create: `C:\Users\river\chatbot-edo\tests\profile.test.js` (TDD 테스트 3개)
+- Create: `C:\Users\river\chatbot-edo\data\profile.md` (server.js 가 부팅 시 자동 생성)
+- Modify: `C:\Users\river\chatbot-edo\server.js` (profile.js 에서 import, 부팅 시 loadProfile 호출)
 - Modify: `C:\Users\river\chatbot-edo\.gitignore` (`data/profile.md` 추가)
+
+**TDD 결정**: `loadProfile` 을 server.js 안에 두면 import 시 `app.listen` 사이드이펙트 때문에 테스트 불가. `profile.js` 로 분리하여 server.js 는 `import { loadProfile } from './profile.js'` 만 한다. `loadProfile(dataDir)` 시그니처로 테스트가 임시 디렉토리를 넘길 수 있게 한다.
 
 - [ ] **Step 1.1: `.gitignore` 에 profile.md 추가**
 
