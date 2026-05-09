@@ -4,25 +4,49 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>세종대왕과의 대화</title>
+  <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&display=swap"
+  />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <h1>세종대왕과의 대화</h1>
-    <button id="clearBtn" type="button" class="ghost">대화 초기화</button>
-  </header>
+  <div class="hall">
+    <div class="hall__bg" aria-hidden="true"></div>
+    <div class="hall__dancheong" aria-hidden="true"></div>
 
-  <main id="chat" class="chat" aria-live="polite"></main>
+    <header class="topbar throne">
+      <div class="throne__banner" aria-hidden="true"></div>
+      <div class="throne__title">
+        <span class="throne__eyebrow">御前 · 어전</span>
+        <h1>세종대왕과의 대화</h1>
+      </div>
+      <button id="clearBtn" type="button" class="ghost" aria-label="대화 초기화">
+        <span aria-hidden="true">⟲</span> 새 두루마리
+      </button>
+    </header>
 
-  <form id="composer" class="composer">
-    <textarea
-      id="input"
-      rows="1"
-      placeholder="전하께 여쭙고자 하는 바를 적으시오... (Enter 전송 / Shift+Enter 줄바꿈)"
-      autocomplete="off"
-    ></textarea>
-    <button id="sendBtn" type="submit">올리기</button>
-  </form>
+    <main id="chat" class="chat" aria-live="polite" aria-label="어전 대화록"></main>
+
+    <form id="composer" class="composer scroll-petition" autocomplete="off">
+      <label class="composer__label" for="input">상소(上疏)</label>
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="전하께 여쭙고자 하는 바를 적으시오... (Enter 전송 / Shift+Enter 줄바꿈)"
+        autocomplete="off"
+      ></textarea>
+      <button id="sendBtn" type="submit">
+        <span class="sendBtn__seal" aria-hidden="true">印</span>
+        <span class="sendBtn__label">올리기</span>
+      </button>
+    </form>
+
+    <div class="hall__seal" aria-hidden="true"></div>
+  </div>
 
   <script src="/app.js" type="module"></script>
 </body>

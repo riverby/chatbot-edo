@@ -11,18 +11,36 @@ if (!sessionId) {
   localStorage.setItem(SESSION_KEY, sessionId);
 }
 
+let welcomeShown = false;
+
 function appendBubble(role, text, extraClass = '') {
   const div = document.createElement('div');
   div.className = `bubble ${role}${extraClass ? ' ' + extraClass : ''}`;
-  div.textContent = text;
+
+  if (role === 'assistant' && extraClass.includes('loading')) {
+    // 로딩 표시: 텍스트 + 점 애니메이션
+    div.textContent = text;
+    const dots = document.createElement('span');
+    dots.className = 'dots';
+    div.appendChild(dots);
+  } else {
+    div.textContent = text;
+  }
+
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
   return div;
 }
 
+function appendWelcomeBubble(text) {
+  const cls = welcomeShown ? '' : 'welcome';
+  welcomeShown = true;
+  return appendBubble('assistant', text, cls);
+}
+
 function autoresize() {
   input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  input.style.height = Math.min(input.scrollHeight, 180) + 'px';
 }
 input.addEventListener('input', autoresize);
 
@@ -38,10 +56,10 @@ async function loadHistory() {
     const res = await fetch(`/api/history/${sessionId}`);
     const data = await res.json();
     if (Array.isArray(data.messages) && data.messages.length > 0) {
+      welcomeShown = true; // 기존 대화가 있으면 환영 일러스트 생략
       for (const m of data.messages) appendBubble(m.role, m.content);
     } else {
-      appendBubble(
-        'assistant',
+      appendWelcomeBubble(
         '과인이 그대를 기다리고 있었소. 묻고자 하는 바를 편히 적어 보시오.'
       );
     }
@@ -60,7 +78,7 @@ form.addEventListener('submit', async (e) => {
   autoresize();
   sendBtn.disabled = true;
 
-  const loading = appendBubble('assistant', '잠시 생각 중이오...', 'loading');
+  const loading = appendBubble('assistant', '잠시 생각 중이오', 'loading');
 
   try {
     const res = await fetch('/api/chat', {
@@ -86,7 +104,8 @@ clearBtn.addEventListener('click', async () => {
   if (!confirm('이 대화를 모두 지우시겠습니까?')) return;
   await fetch(`/api/history/${sessionId}/clear`, { method: 'POST' });
   chat.innerHTML = '';
-  appendBubble('assistant', '대화를 새로이 시작하오. 무엇이든 물어 보시오.');
+  welcomeShown = false;
+  appendWelcomeBubble('대화를 새로이 시작하오. 무엇이든 물어 보시오.');
 });
 
 loadHistory();

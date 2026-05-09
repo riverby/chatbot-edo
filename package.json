@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test tests/smoke.test.js tests/profile.test.js tests/persona.test.js tests/server-message-build.test.js"
+    "test": "node --test tests/smoke.test.js tests/profile.test.js tests/persona.test.js tests/server-message-build.test.js tests/image-specs.test.js",
+    "gen:images": "node scripts/generate-images.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

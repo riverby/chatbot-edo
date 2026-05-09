@@ -13,6 +13,7 @@ data/profile.md
 .claude/settings.json
 .claude/context/
 .claude/agent-memory/
+.claude/handoff.md
 
 # Playwright MCP 임시 스냅샷
 .playwright-mcp/
